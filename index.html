@@ -1,0 +1,1164 @@
+   <!DOCTYPE html>
+   <html lang="zh-CN">
+   <head>
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width,initial-scale=1" />
+     <title>测测你的暴富原因</title>
+   </head>
+   <body>
+   <!-- 《测测你的暴富原因》H5 · 12题 · 7人设 · 激活码 + 单设备最多3次版 -->
+
+<div class="app">
+  <!-- 激活码输入页 -->
+  <div id="gate-page" class="page page-active">
+    <div class="page-inner">
+      <div class="card gate-card">
+        <div class="gate-label-en">RESTRICTED ACCESS</div>
+        <h2 class="gate-title">输入激活码开启测试</h2>
+        <p class="gate-subtitle">
+          使用提示：每个激活码仅限 1 台设备使用哦。
+        </p>
+
+        <input
+          id="input-code"
+          class="gate-input"
+          placeholder="请输入激活码，例如 VIBE-XXXX-XXXX"
+        />
+        <div id="gate-error" class="gate-error"></div>
+
+        <button id="btn-unlock" class="btn-primary gate-btn">
+          解锁进入
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 启动/首页 -->
+  <div id="start-page" class="page hidden">
+    <div class="page-inner page-inner-start">
+      <header class="start-header card card-gradient">
+        <div class="start-header-bg"></div>
+        <div class="start-header-main">
+          <div class="logo-row">
+            <div class="logo-mark">￥</div>
+            <div class="logo-texts">
+              <div class="logo-title">MOI 实验室</div>
+              <div class="logo-sub">MOI Lab</div>
+            </div>
+          </div>
+          <h1 class="main-title">测测你的<br />暴富原因</h1>
+          <p class="subtitle">
+            12 道小问题，看看你到底是<br />
+            拼胆量、拼脑子，还是拼人脉暴富。
+          </p>
+
+          <div id="resume-box" class="resume-box hidden">
+            <p class="resume-text">检测到你有未完成的测试，要接着答吗？</p>
+            <div class="btn-row">
+              <button id="btn-resume" class="btn-secondary btn-small">继续上次</button>
+              <button id="btn-restart-from-start" class="btn-ghost btn-small">重新开始</button>
+            </div>
+          </div>
+
+          <button id="btn-start" class="btn-primary main-btn">
+            立即开始测试
+          </button>
+
+          <p class="tip-text">约 2 分钟完成 · 适合分享到朋友圈 / 小红书</p>
+        </div>
+      </header>
+
+      <section class="start-info card">
+        <h2 class="section-title">本测试在悄悄观察什么？</h2>
+        <ul class="bullet-list">
+          <li>你对机会、风险、人脉、创意这四种“财富肌肉”的偏好</li>
+          <li>你更像“风口猎手”“复利信徒”还是“人脉磁铁”</li>
+          <li>哪种路径，更可能成为你暴富的主战场</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- 答题页面 -->
+  <div id="quiz-page" class="page hidden">
+    <div class="page-inner">
+      <header class="quiz-header">
+        <div class="quiz-top-row">
+          <div>
+            <h2 class="quiz-title">测测你的暴富原因</h2>
+            <p class="quiz-subtitle">按照第一反应作答，不用纠结对错。</p>
+          </div>
+          <div class="quiz-badge">
+            <span class="quiz-badge-icon">★</span>
+            <span>共 12 题</span>
+          </div>
+        </div>
+        <div class="progress card progress-card">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <div id="progress-text" class="progress-text"></div>
+      </header>
+
+      <main class="quiz-main">
+        <div id="question-box" class="question-box card">
+          <div class="question-header-row">
+            <div class="question-chip">Q<span id="question-index-label">1</span></div>
+            <div class="question-mini-tip">选出<span class="highlight">最贴近你真实反应</span>的一项</div>
+          </div>
+          <div id="question-text" class="question-text"></div>
+          <div id="options-box" class="options-box"></div>
+        </div>
+
+        <!-- 导航按钮放在中部，减少被遮挡概率 -->
+        <footer class="quiz-footer">
+          <button id="btn-prev" class="btn-ghost btn-nav" type="button">
+            上一题
+          </button>
+          <button id="btn-next" class="btn-primary btn-nav" type="button" disabled>
+            下一题
+          </button>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- 结果页 -->
+  <div id="result-page" class="page hidden">
+    <div class="page-inner">
+      <header class="result-header card">
+        <div class="result-top-row">
+          <div class="result-pill" id="persona-key"></div>
+          <div class="result-mini-label">你的暴富人格档案</div>
+        </div>
+        <div class="result-main-row">
+          <div class="result-avatar-wrap">
+            <div id="result-avatar" class="result-avatar"></div>
+          </div>
+          <div class="result-texts">
+            <h2 id="persona-title" class="result-title"></h2>
+            <p id="persona-reason" class="result-reason"></p>
+            <p id="persona-summary" class="result-summary"></p>
+          </div>
+        </div>
+      </header>
+
+      <section class="result-radar card">
+        <div class="result-section-header">
+          <h3 class="section-title">你的财富体质雷达图</h3>
+          <span class="section-tag">
+            <span class="dot dot-opportunity"></span>机遇
+            <span class="dot dot-risk"></span>风险
+            <span class="dot dot-social"></span>人脉
+            <span class="dot dot-creative"></span>创意
+          </span>
+        </div>
+        <div class="radar-wrapper">
+          <canvas id="radar-chart" width="280" height="280"></canvas>
+        </div>
+        <p id="radar-text" class="radar-text"></p>
+      </section>
+
+      <section class="result-detail card detail-gradient">
+        <div class="result-section-header">
+          <h3 class="section-title">你可能是这样暴富的</h3>
+          <span class="section-tag section-tag-soft">场景想象</span>
+        </div>
+
+        <div class="persona-visual">
+          <div id="persona-avatar" class="persona-avatar"></div>
+          <div class="persona-meta">
+            <div id="persona-tagline" class="persona-tagline"></div>
+            <div class="persona-label-pill">灵感场景 · 仅供参考不要上头</div>
+          </div>
+        </div>
+
+        <p id="persona-scenario" class="detail-text"></p>
+      </section>
+
+      <section class="result-actions">
+        <p class="share-hint">
+          小提示：可以截图这页，配上一两句自己的感受，发到小红书 / 朋友圈看看朋友们都是什么人设。
+        </p>
+        <button id="btn-again" class="btn-secondary again-btn">
+          换个答案，再测一次
+        </button>
+      </section>
+    </div>
+  </div>
+</div>
+
+<style>
+:root {
+  --color-primary: #20c997;
+  --color-primary-soft: rgba(32, 201, 151, 0.12);
+  --color-primary-strong: rgba(32, 201, 151, 0.25);
+  --color-accent: #38bdf8;
+  --color-accent-soft: rgba(56, 189, 248, 0.12);
+  --color-opportunity: #22c55e;
+  --color-risk: #0ea5e9;
+  --color-social: #f97316;
+  --color-creative: #a855f7;
+  --color-bg: #e3f5ff;
+  --color-bg-soft: #f3fbfa;
+  --color-card: #ffffff;
+  --color-border-soft: rgba(15, 23, 42, 0.06);
+  --color-text-main: #0f172a;
+  --color-text-sub: #64748b;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --radius-full: 999px;
+  --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: var(--color-text-main);
+  background:
+    radial-gradient(circle at 0% 0%, #c4f1e6 0, transparent 55%),
+    radial-gradient(circle at 100% 0%, #bfdbfe 0, transparent 55%),
+    linear-gradient(180deg, #f1fbff 0, #e5f4ff 40%, #f5fff9 100%);
+}
+
+/* App 容器 */
+.app {
+  min-height: 100vh;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 16px 16px 20px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.page {
+  position: relative;
+  width: 100%;
+  display: none;
+}
+
+.page-active {
+  display: block;
+}
+
+.page-inner {
+  min-height: calc(100vh - 32px);
+  border-radius: 24px;
+  padding: 18px 16px 18px;
+  background:
+    radial-gradient(circle at 0 0, rgba(56,189,248,0.18) 0, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(16,185,129,0.18) 0, transparent 55%),
+    linear-gradient(180deg, #f9fffd 0%, #f2fbf9 35%, #f4f9ff 100%);
+  box-shadow: 0 22px 60px rgba(15, 23, 42, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.5) 0, transparent 45%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.page-inner > * {
+  position: relative;
+  z-index: 1;
+}
+
+.page-inner-start {
+  gap: 14px;
+}
+
+/* 通用卡片 */
+.card {
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  padding: 14px 14px 16px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--color-border-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-gradient::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background:
+    radial-gradient(circle at 0 0, rgba(56,189,248,0.25) 0, transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(16,185,129,0.35) 0, transparent 50%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+.card-gradient > * { position: relative; z-index: 1; }
+
+/* 激活码页 */
+.gate-card {
+  margin: auto;
+  max-width: 320px;
+  text-align: center;
+}
+.gate-label-en {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(15,23,42,0.45);
+  margin-bottom: 10px;
+}
+.gate-title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 700;
+}
+.gate-subtitle {
+  margin: 0 0 16px;
+  font-size: 12px;
+  color: var(--color-text-sub);
+}
+.gate-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(148,163,184,0.5);
+  font-size: 13px;
+  text-align: center;
+  outline: none;
+}
+.gate-input:focus {
+  border-color: #0ea5e9;
+}
+.gate-error {
+  min-height: 16px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: #b91c1c;
+}
+.gate-btn {
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* 启动页 */
+.start-header-main { display:flex; flex-direction:column; gap:10px; }
+.logo-row{display:flex;align-items:center;gap:10px;}
+.logo-mark{width:34px;height:34px;border-radius:14px;background:conic-gradient(from 220deg,#22c55e,#0ea5e9,#22c55e);display:flex;align-items:center;justify-content:center;color:#ecfdf5;font-weight:700;font-size:18px;box-shadow:0 8px 18px rgba(34,197,94,.5);}
+.logo-texts{display:flex;flex-direction:column;gap:2px;}
+.logo-title{font-size:14px;font-weight:700;color:#0f172a;}
+.logo-sub{font-size:11px;color:var(--color-text-sub);}
+.main-title{font-size:26px;line-height:1.2;margin:4px 0 4px;font-weight:800;color:#0f172a;}
+.subtitle{margin:0 0 8px;color:var(--color-text-sub);font-size:13px;}
+.tip-text{margin-top:4px;font-size:11px;color:var(--color-text-sub);}
+
+.start-info .section-title{font-size:14px;margin:0 0 8px;}
+.bullet-list{list-style:none;padding:0;margin:0;font-size:12px;color:var(--color-text-sub);display:flex;flex-direction:column;gap:6px;}
+.bullet-list li::before{content:"•";margin-right:4px;color:var(--color-primary);}
+
+.resume-box{width:100%;padding:8px 10px;border-radius:12px;border:1px dashed rgba(15,23,42,.16);background:rgba(248,250,252,.85);margin-top:4px;}
+.resume-text{margin:0 0 6px;font-size:12px;color:var(--color-text-sub);}
+
+/* 按钮 */
+button{font-family:inherit;border:none;outline:none;cursor:pointer;}
+.btn-primary,.btn-secondary,.btn-ghost{min-height:40px;padding:0 18px;border-radius:var(--radius-full);font-size:14px;font-weight:600;letter-spacing:.02em;transition:all .16s ease-out;display:inline-flex;align-items:center;justify-content:center;}
+.btn-primary{background:linear-gradient(135deg,#22c55e,#0ea5e9);color:#ecfdf5;box-shadow:0 10px 24px rgba(34,197,94,.5);}
+.btn-primary:active{transform:translateY(1px) scale(.99);box-shadow:0 6px 15px rgba(34,197,94,.5);}
+.btn-secondary{background:#0f172a;color:#e5f9f4;}
+.btn-secondary:active{transform:translateY(1px) scale(.99);}
+.btn-ghost{background:transparent;color:var(--color-text-sub);border:1px solid var(--color-border-soft);}
+.btn-row{display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap;}
+.main-btn{width:100%;margin-top:4px;}
+.btn-small{min-height:32px;font-size:12px;padding:0 12px;}
+.btn-nav{flex:1;}
+button:disabled{opacity:.6;cursor:default;box-shadow:none;}
+
+/* 进度条与题目 */
+.progress-card{padding:8px 10px;}
+.progress{width:100%;height:10px;border-radius:999px;background:#f1f5f9;overflow:hidden;padding:2px;box-shadow:none;}
+.progress-bar{height:100%;width:0%;border-radius:inherit;background:linear-gradient(90deg,#22c55e,#0ea5e9);transition:width .25s ease-out;}
+.progress-text{font-size:11px;color:var(--color-text-sub);}
+
+.quiz-header{display:flex;flex-direction:column;gap:8px;}
+.quiz-top-row{display:flex;justify-content:space-between;align-items:center;}
+.quiz-title{margin:0;font-size:18px;font-weight:700;color:#0f172a;}
+.quiz-subtitle{margin:2px 0 0;font-size:12px;color:var(--color-text-sub);}
+.quiz-badge{padding:4px 10px;border-radius:999px;background:var(--color-primary-soft);color:#047857;font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px;}
+.quiz-badge-icon{display:inline-flex;width:16px;height:16px;border-radius:999px;background:#ecfdf3;align-items:center;justify-content:center;font-size:11px;}
+
+.quiz-main{flex:1;overflow-y:auto;padding-top:2px;}
+.question-box{margin-top:4px;}
+.question-header-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.question-chip{display:inline-flex;align-items:center;gap:2px;padding:3px 10px;border-radius:999px;background:#eff6ff;color:#0f172a;font-size:11px;font-weight:600;}
+.question-mini-tip{font-size:11px;color:var(--color-text-sub);}
+.highlight{color:#0ea5e9;font-weight:600;}
+.question-text{font-size:15px;font-weight:600;margin-bottom:10px;color:#0f172a;}
+.options-box{display:flex;flex-direction:column;gap:8px;}
+.option-btn{width:100%;text-align:left;border-radius:14px;padding:10px 12px;font-size:13px;color:var(--color-text-main);background:#f8fafc;border:1px solid var(--color-border-soft);display:flex;align-items:flex-start;gap:8px;transition:all .14s ease-out;}
+.option-btn .option-label{min-width:22px;height:22px;border-radius:11px;background:#e0f2fe;color:#0ea5e9;font-weight:700;font-size:12px;display:inline-flex;align-items:center;justify-content:center;margin-top:1px;}
+.option-btn .option-text{flex:1;}
+.option-btn:hover{border-color:rgba(14,165,233,.5);background:#eff6ff;}
+.option-btn.selected{background:linear-gradient(120deg,#ecfdf3,#e0f2fe);border-color:rgba(34,197,94,.9);box-shadow:0 6px 15px rgba(34,197,94,.28);}
+
+/* 导航按钮 sticky */
+.quiz-footer{position:sticky;bottom:10px;margin-top:10px;padding:8px 4px 0;display:flex;gap:10px;background:linear-gradient(to top,rgba(241,245,249,.96),rgba(241,245,249,0));z-index:5;}
+
+/* 结果页 & 雷达图 */
+.result-header{margin-top:2px;}
+.result-top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.result-pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:var(--color-primary-soft);color:#047857;font-size:11px;font-weight:600;}
+.result-mini-label{font-size:10px;color:var(--color-text-sub);}
+.result-main-row{display:flex;gap:10px;align-items:center;}
+.result-avatar-wrap{flex-shrink:0;}
+.result-avatar{width:60px;height:60px;border-radius:24px;background:radial-gradient(circle at 20% 0,#fef9c3 0,transparent 55%),radial-gradient(circle at 100% 100%,#a5f3fc 0,transparent 55%),linear-gradient(135deg,#22c55e,#0ea5e9);box-shadow:0 10px 26px rgba(15,23,42,.28);position:relative;overflow:hidden;}
+.result-avatar::after{content:"★";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fefce8;text-shadow:0 6px 18px rgba(15,23,42,.5);}
+.result-texts{flex:1;}
+.result-title{margin:0 0 4px;font-size:20px;font-weight:800;color:#0f172a;}
+.result-reason{margin:0 0 4px;font-size:14px;color:var(--color-text-main);}
+.result-summary{margin:0;font-size:12px;color:var(--color-text-sub);}
+
+.result-radar{display:flex;flex-direction:column;gap:8px;}
+.result-section-header{display:flex;justify-content:space-between;align-items:center;}
+.section-title{margin:0;font-size:14px;font-weight:600;}
+.section-tag{font-size:10px;padding:3px 8px;border-radius:999px;background:#eff6ff;color:#0f172a;display:inline-flex;align-items:center;gap:4px;}
+.section-tag-soft{background:var(--color-accent-soft);color:#0369a1;}
+.dot{width:8px;height:8px;border-radius:999px;display:inline-block;}
+.dot-opportunity{background:var(--color-opportunity);}
+.dot-risk{background:var(--color-risk);}
+.dot-social{background:var(--color-social);}
+.dot-creative{background:var(--color-creative);}
+.radar-wrapper{width:100%;max-width:300px;margin:0 auto;}
+.radar-text{margin:0;font-size:12px;color:var(--color-text-sub);}
+
+.result-detail{display:flex;flex-direction:column;gap:10px;}
+.detail-gradient::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 10% 0,rgba(56,189,248,.15) 0,transparent 55%),radial-gradient(circle at 100% 100%,rgba(168,85,247,.2) 0,transparent 60%);opacity:.85;pointer-events:none;}
+.result-detail>*{position:relative;z-index:1;}
+.persona-visual{display:flex;align-items:center;gap:10px;}
+.persona-avatar{width:54px;height:54px;border-radius:20px;background:linear-gradient(135deg,#22c55e,#0ea5e9);box-shadow:0 12px 26px rgba(15,23,42,.35);position:relative;overflow:hidden;}
+.persona-avatar::after{content:"★";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fef9c3;}
+.persona-avatar.A_ONLY{background:radial-gradient(circle at 0 0,#fee2e2 0,transparent 55%),linear-gradient(135deg,#f97316,#facc15);}
+.persona-avatar.A_ONLY::after{content:"📈";}
+.persona-avatar.B_ONLY{background:radial-gradient(circle at 0 0,#dbeafe 0,transparent 55%),linear-gradient(135deg,#0ea5e9,#1d4ed8);}
+.persona-avatar.B_ONLY::after{content:"📊";}
+.persona-avatar.C_ONLY{background:radial-gradient(circle at 0 0,#ffedd5 0,transparent 55%),linear-gradient(135deg,#f97316,#facc15);}
+.persona-avatar.C_ONLY::after{content:"🤝";}
+.persona-avatar.D_ONLY{background:radial-gradient(circle at 0 0,#ede9fe 0,transparent 55%),linear-gradient(135deg,#a855f7,#22c55e);}
+.persona-avatar.D_ONLY::after{content:"💡";}
+.persona-avatar.A_C{background:radial-gradient(circle at 0 0,#fecaca 0,transparent 55%),linear-gradient(135deg,#22c55e,#f97316);}
+.persona-avatar.A_C::after{content:"🚀";}
+.persona-avatar.B_C{background:radial-gradient(circle at 0 0,#e0f2fe 0,transparent 55%),linear-gradient(135deg,#0ea5e9,#22c55e);}
+.persona-avatar.B_C::after{content:"🧭";}
+.persona-avatar.B_D{background:radial-gradient(circle at 0 0,#e0e7ff 0,transparent 55%),linear-gradient(135deg,#6366f1,#a855f7);}
+.persona-avatar.B_D::after{content:"🧠";}
+
+.persona-meta{display:flex;flex-direction:column;gap:4px;}
+.persona-tagline{font-size:13px;font-weight:600;color:#0f172a;}
+.persona-label-pill{font-size:10px;padding:3px 8px;border-radius:999px;background:rgba(15,23,42,.06);color:rgba(15,23,42,.8);display:inline-flex;align-items:center;gap:4px;}
+.detail-text{margin:0;font-size:13px;color:var(--color-text-main);padding:10px 12px;border-radius:12px;background:rgba(248,250,252,.92);border:1px solid rgba(148,163,184,.2);}
+
+.result-actions{margin-top:auto;padding-top:4px;}
+.share-hint{margin:0 0 8px;font-size:12px;color:var(--color-text-sub);}
+.again-btn{width:100%;}
+
+.hidden{display:none!important;}
+
+@media (min-width:540px){
+  .app{padding:24px 20px 28px;}
+  .page-inner{min-height:calc(100vh - 48px);padding:20px 18px 20px;}
+}
+@media (max-height:620px){
+  .page-inner{min-height:calc(100vh - 32px);}
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+
+<script>
+// 激活码 API 地址
+const API_BASE = 'https://activation-server-faab.onrender.com';
+const ACTIVATION_TOKEN_KEY = 'wealth_activation_token';
+
+// 为每台设备生成一个持久 deviceId（存 localStorage）
+function getDeviceId() {
+  try {
+    let id = localStorage.getItem('wealth_device_id');
+    if (!id) {
+      id = 'D-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      localStorage.setItem('wealth_device_id', id);
+    }
+    return id;
+  } catch (e) {
+    return 'UA-' + navigator.userAgent.slice(0, 50);
+  }
+}
+
+// 主逻辑
+(function () {
+  const QUESTIONS = [
+    {
+      id: 1,
+      text: "1. 突然收到一笔 5 万元的意外奖金，你会？",
+      weight: 2,
+      options: [
+        { label: "A", trait: "A", text: "立刻买下心仪已久的东西犒劳自己" },
+        { label: "B", trait: "B", text: "存进定期理财，当没发生过" },
+        { label: "C", trait: "C", text: "组个饭局，请对自己有帮助的人吃饭" },
+        { label: "D", trait: "D", text: "报个技能课，投资自己的大脑" }
+      ]
+    },
+    {
+      id: 2,
+      text: "2. 朋友神秘兮兮推荐一个年化 50% 的“内部项目”，你首先？",
+      weight: 1,
+      options: [
+        { label: "A", trait: "B", text: "问他要资料，研究一下底层资产是什么" },
+        { label: "B", trait: "A", text: "先投一小笔试试水，万一真赚了呢" },
+        { label: "C", trait: "C", text: "问他能不能拉几个靠谱的朋友一起投" },
+        { label: "D", trait: "D", text: "思考这个模式能不能复制到其他领域" }
+      ]
+    },
+    {
+      id: 3,
+      text: "3. 周末如果完全由你支配，你更可能？",
+      weight: 1,
+      options: [
+        { label: "A", trait: "C", text: "约朋友组局，剧本杀 / 密室 / 聚餐" },
+        { label: "B", trait: "B", text: "在家看财经新闻，整理本周投资账单" },
+        { label: "C", trait: "A", text: "去逛街，看到新出的限量款直接拿下" },
+        { label: "D", trait: "D", text: "找个咖啡馆写点东西、画点东西、胡思乱想" }
+      ]
+    },
+    {
+      id: 4,
+      text: "4. 看到微博热搜“XX 暴富秘籍”，你会？",
+      weight: 2,
+      options: [
+        { label: "A", trait: "B", text: "点进去仔细看，并搜索相关案例验证" },
+        { label: "B", trait: "A", text: "随手转发，万一有用呢" },
+        { label: "C", trait: "C", text: "分享到群里和大家讨论靠不靠谱" },
+        { label: "D", trait: "D", text: "截图保存，琢磨这背后的流量逻辑" }
+      ]
+    },
+    {
+      id: 5,
+      text: "5. 你认为自己最大的财富优势是？",
+      weight: 1,
+      options: [
+        { label: "A", trait: "A", text: "胆子大，敢 all in" },
+        { label: "B", trait: "B", text: "沉得住气，能等" },
+        { label: "C", trait: "C", text: "人缘好，大家都愿意帮我" },
+        { label: "D", trait: "D", text: "鬼点子多，总能想到别人想不到的" }
+      ]
+    },
+    {
+      id: 6,
+      text: "6. 在团队合作中，你通常扮演什么角色？",
+      weight: 1,
+      options: [
+        { label: "A", trait: "A", text: "拍板决策的人" },
+        { label: "B", trait: "B", text: "做计划表和风险管理的人" },
+        { label: "C", trait: "C", text: "负责对外联络、搞定资源的人" },
+        { label: "D", trait: "D", text: "出创意方案的人" }
+      ]
+    },
+    {
+      id: 7,
+      text: "7. 你最羡慕以下哪种人的赚钱方式？",
+      weight: 2,
+      options: [
+        { label: "A", trait: "A", text: "早期投资比特币，30 岁退休环游世界" },
+        { label: "B", trait: "B", text: "巴菲特，靠复利成为首富" },
+        { label: "C", trait: "C", text: "顶级销售，靠人脉年入千万" },
+        { label: "D", trait: "D", text: "设计师 / 艺术家，作品卖到天价" }
+      ]
+    },
+    {
+      id: 8,
+      text: "8. 你手机里最多的 APP 是以下哪类？",
+      weight: 1,
+      options: [
+        { label: "A", trait: "B", text: "理财、股票、记账" },
+        { label: "B", trait: "C", text: "社交、交友、通讯" },
+        { label: "C", trait: "A", text: "游戏、娱乐、购物" },
+        { label: "D", trait: "D", text: "摄影、绘画、写作、剪辑" }
+      ]
+    },
+    {
+      id: 9,
+      text: "9. 你认为未来五年，最有可能让你收入翻倍的是？",
+      weight: 1,
+      options: [
+        { label: "A", trait: "A", text: "抓住一次大的风口机会" },
+        { label: "B", trait: "B", text: "持续稳定的升职加薪和投资回报" },
+        { label: "C", trait: "C", text: "遇到贵人提携，获得关键资源" },
+        { label: "D", trait: "D", text: "自己做出爆款产品或内容" }
+      ]
+    },
+    {
+      id: 10,
+      text: "10. 一个赚钱机会需要你投入全部业余时间，但结果不确定，你会？",
+      weight: 2,
+      options: [
+        { label: "A", trait: "A", text: "直接开干，边做边看" },
+        { label: "B", trait: "B", text: "先做最小可行性测试，评估数据" },
+        { label: "C", trait: "C", text: "拉个信任的人一起做，分担风险" },
+        { label: "D", trait: "D", text: "思考能不能换个角度做出差异化" }
+      ]
+    },
+    {
+      id: 11,
+      text: "11. 对你影响最大的财富观念来自？",
+      weight: 1,
+      options: [
+        { label: "A", trait: "A", text: "亲眼见到有人快速暴富" },
+        { label: "B", trait: "B", text: "读过《穷查理宝典》《滚雪球》等书" },
+        { label: "C", trait: "C", text: "父母或长辈的言传身教" },
+        { label: "D", trait: "D", text: "自己从失败中总结的经验" }
+      ]
+    },
+    {
+      id: 12,
+      text: "12. 如果明天就财富自由了，你最想做什么？",
+      weight: 1,
+      options: [
+        { label: "A", trait: "A", text: "环球旅行，体验各种极限运动" },
+        { label: "B", trait: "B", text: "成立家族办公室，继续管理资产" },
+        { label: "C", trait: "C", text: "和亲朋好友一起享受生活" },
+        { label: "D", trait: "D", text: "开个工作室，做自己热爱的事" }
+      ]
+    }
+  ];
+
+  const TOTAL_QUESTIONS = QUESTIONS.length;
+  const STORAGE_KEY = "wealthTestAnswers_v3";
+
+  const PERSONA_COPY = {
+    A_ONLY: {
+      key: "风口猎手",
+      title: "时代冲浪者",
+      reason: "你总能比普通人早一点闻到钱的味道。",
+      scenario:
+        "当别人还在研究“什么是元宇宙”的时候，你已经靠卖虚拟地产赚到第一桶金；新赛道一冒头，你不是在观望，而是在排队进场。",
+      radar:
+        "你的机会雷达异常灵敏，几乎自带抢先看的 VIP 通道，但记得偶尔看看脚下，别光顾着追风口，把安全绳也系好。"
+    },
+    B_ONLY: {
+      key: "复利信徒",
+      title: "时间的朋友",
+      reason: "你不迷信一夜暴富，只信每天进步一点点的复利。",
+      scenario:
+        "某天无聊翻出十年前开的理财账户，发现当初“随手存”的 1 万块，已经安安静静长成了一套房子的首付。",
+      radar:
+        "你的风险控制力拉满，对数字和周期有近乎固执的耐心；唯一的小遗憾是，有时过于谨慎，会把一些“安全范围内的机会”也一起关在门外。"
+    },
+    C_ONLY: {
+      key: "人脉磁铁",
+      title: "行走的资源库",
+      reason: "你的人脉不是通讯录，是随时能提现的活期存折。",
+      scenario:
+        "一场普通的聚会，对别人只是聊天，对你却像开了一场小型资本市场路演：上次聚餐认识的新朋友，居然给你介绍了个改变命运的项目。",
+      radar:
+        "你很会把大家连接在一起，适合多学一点行业底层逻辑，让这些关系在关键节点爆发更大的杠杆。"
+    },
+    D_ONLY: {
+      key: "创意印钞机",
+      title: "脑洞造富机",
+      reason: "你的脑子，会源源不断地产生值钱的点子。",
+      scenario:
+        "别人看到一个梗一笑而过，你能顺手拆成选题、产品和爆款脚本；那个被朋友笑“太奇葩”的想法，最后居然被大厂高价买走了。",
+      radar:
+        "你的创新变现力异常突出，对“好玩又值钱”的东西有天然直觉；如果再多一点执行节奏和商业框架，你的脑洞会变成一台更稳定的印钞机。"
+    },
+    A_C: {
+      key: "机遇社交家",
+      title: "会来事的捕风者",
+      reason: "你用社交放大机遇，用机遇撬动人脉。",
+      scenario:
+        "你组局的那几桌饭局里，诞生了几个千万级项目；很多人后来回想，发现真正的转折点，其实是你发起的那次聚会。",
+      radar:
+        "机会敏感度 + 人脉连接力是你的双引擎，适合做撮合、投资、BD 这种“看人又看局”的角色；唯一要小心的是别让节奏全被别人决定。"
+    },
+    B_C: {
+      key: "稳健连接者",
+      title: "人脉版指数基金",
+      reason: "你把靠谱的人聚在一起，让复利在人脉中发生。",
+      scenario:
+        "你介绍的两个朋友合作开了公司，你成了技术股东；你的人脉网络像一只慢慢长大的基金组合，越到后期越值钱。",
+      radar:
+        "你的风险控制力和人脉连接力都很在线，是典型的长期陪跑型角色；在保证安全盘的前提下，适当给自己留一点“试错预算”，回报会更惊喜。"
+    },
+    B_D: {
+      key: "理性创新派",
+      title: "有商业计划书的艺术家",
+      reason: "你用工程师思维打磨创意。",
+      scenario:
+        "你看到一个新赛道，不是先喊“我要去”，而是默默打开表格推完模型、算完回本周期，再把一个看似浪漫的创意，变成写得明明白白的商业计划。",
+      radar:
+        "理性规划和创新能力在你身上同框出现，适合做科技创业者、产品负责人、创新业务主理人；如果再多一点敢赌的气质，很多项目会跑得更快。"
+    }
+  };
+
+  let currentIndex = 0;
+  let answers = new Array(TOTAL_QUESTIONS).fill(null);
+  let radarChart = null;
+
+  const gatePage = document.getElementById("gate-page");
+  const inputCodeEl = document.getElementById("input-code");
+  const btnUnlock = document.getElementById("btn-unlock");
+  const gateErrorEl = document.getElementById("gate-error");
+
+  const startPage = document.getElementById("start-page");
+  const quizPage = document.getElementById("quiz-page");
+  const resultPage = document.getElementById("result-page");
+
+  const btnStart = document.getElementById("btn-start");
+  const btnPrev = document.getElementById("btn-prev");
+  const btnNext = document.getElementById("btn-next");
+  const btnAgain = document.getElementById("btn-again");
+
+  const questionTextEl = document.getElementById("question-text");
+  const optionsBoxEl = document.getElementById("options-box");
+  const progressBarEl = document.getElementById("progress-bar");
+  const progressTextEl = document.getElementById("progress-text");
+  const questionIndexLabelEl = document.getElementById("question-index-label");
+
+  const personaKeyEl = document.getElementById("persona-key");
+  const personaTitleEl = document.getElementById("persona-title");
+  const personaReasonEl = document.getElementById("persona-reason");
+  const personaSummaryEl = document.getElementById("persona-summary");
+  const personaScenarioEl = document.getElementById("persona-scenario");
+  const radarTextEl = document.getElementById("radar-text");
+
+  const personaAvatarEl = document.getElementById("persona-avatar");
+  const personaTaglineEl = document.getElementById("persona-tagline");
+
+  const resumeBox = document.getElementById("resume-box");
+  const btnResume = document.getElementById("btn-resume");
+  const btnRestartFromStart = document.getElementById("btn-restart-from-start");
+
+  function showPage(pageEl) {
+    [gatePage, startPage, quizPage, resultPage].forEach((el) => {
+      if (!el) return;
+      el.classList.add("hidden");
+      el.classList.remove("page-active");
+    });
+    pageEl.classList.remove("hidden");
+    pageEl.classList.add("page-active");
+  }
+
+  async function checkTokenValid(token) {
+    try {
+      const res = await fetch(
+        `${API_BASE}/api/check?token=${encodeURIComponent(token)}`
+      );
+      const data = await res.json();
+      return data.ok === true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  async function ensureActivated() {
+    const token = localStorage.getItem(ACTIVATION_TOKEN_KEY);
+    if (token && (await checkTokenValid(token))) {
+      showPage(startPage);
+      return;
+    }
+    localStorage.removeItem(ACTIVATION_TOKEN_KEY);
+    showPage(gatePage);
+  }
+
+  async function handleUnlock() {
+    const code = (inputCodeEl.value || "").trim();
+    if (!code) {
+      gateErrorEl.textContent = "请输入激活码";
+      return;
+    }
+    gateErrorEl.textContent = "";
+    btnUnlock.disabled = true;
+    btnUnlock.textContent = "验证中...";
+
+    const deviceId = getDeviceId();
+
+    try {
+      const res = await fetch(`${API_BASE}/api/activate`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          code,
+          clientId: deviceId,
+        }),
+      });
+      const data = await res.json();
+      if (!data.ok) {
+        gateErrorEl.textContent = data.message || "激活失败，请稍后再试";
+        btnUnlock.disabled = false;
+        btnUnlock.textContent = "解锁进入";
+        return;
+      }
+      localStorage.setItem(ACTIVATION_TOKEN_KEY, data.token);
+      inputCodeEl.value = "";
+      btnUnlock.disabled = false;
+      btnUnlock.textContent = "解锁进入";
+      showPage(startPage);
+    } catch (e) {
+      gateErrorEl.textContent = "网络好像出了点问题，可以稍后再试一次";
+      btnUnlock.disabled = false;
+      btnUnlock.textContent = "解锁进入";
+    }
+  }
+
+  function saveState() {
+    try {
+      const data = { answers, currentIndex };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (err) {
+      console.warn("saveState failed", err);
+    }
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      if (!data || !Array.isArray(data.answers) || typeof data.currentIndex !== "number") {
+        return null;
+      }
+      return data;
+    } catch (err) {
+      console.warn("loadState failed", err);
+      return null;
+    }
+  }
+
+  function clearQuizState() {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (err) {
+      console.warn("clearState failed", err);
+    }
+  }
+
+  function renderQuestion() {
+    const q = QUESTIONS[currentIndex];
+    if (!q) return;
+
+    questionIndexLabelEl.textContent = (currentIndex + 1).toString();
+    questionTextEl.textContent = q.text;
+    optionsBoxEl.innerHTML = "";
+
+    const selectedTrait = answers[currentIndex];
+
+    q.options.forEach((opt) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+      if (selectedTrait === opt.trait) {
+        btn.classList.add("selected");
+      }
+      btn.dataset.trait = opt.trait;
+
+      const labelSpan = document.createElement("span");
+      labelSpan.className = "option-label";
+      labelSpan.textContent = opt.label;
+
+      const textSpan = document.createElement("span");
+      textSpan.className = "option-text";
+      textSpan.textContent = opt.text;
+
+      btn.appendChild(labelSpan);
+      btn.appendChild(textSpan);
+
+      btn.addEventListener("click", () => {
+        handleSelectOption(opt.trait);
+      });
+
+      optionsBoxEl.appendChild(btn);
+    });
+
+    const answeredCount = answers.filter(Boolean).length;
+    const progressPercent = ((answeredCount / TOTAL_QUESTIONS) * 100).toFixed(0);
+    progressBarEl.style.width = `${progressPercent}%`;
+    progressTextEl.textContent = `第 ${currentIndex + 1} / ${TOTAL_QUESTIONS} 题`;
+
+    btnPrev.disabled = currentIndex === 0;
+    btnNext.disabled = !answers[currentIndex];
+    btnNext.textContent =
+      currentIndex === TOTAL_QUESTIONS - 1 ? "查看结果" : "下一题";
+  }
+
+  function handleSelectOption(trait) {
+    answers[currentIndex] = trait;
+    saveState();
+
+    const optionButtons = optionsBoxEl.querySelectorAll(".option-btn");
+    optionButtons.forEach((btn) => {
+      btn.classList.toggle("selected", btn.dataset.trait === trait);
+    });
+
+    btnNext.disabled = false;
+  }
+
+  function goNext() {
+    if (!answers[currentIndex]) return;
+    if (currentIndex < TOTAL_QUESTIONS - 1) {
+      currentIndex += 1;
+      saveState();
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function goPrev() {
+    if (currentIndex > 0) {
+      currentIndex -= 1;
+      saveState();
+      renderQuestion();
+    }
+  }
+
+  function computeScores() {
+    const scores = { A: 0, B: 0, C: 0, D: 0 };
+    answers.forEach((trait, index) => {
+      if (!trait) return;
+      const q = QUESTIONS[index];
+      if (!q) return;
+      scores[trait] += q.weight || 1;
+    });
+    const total =
+      scores.A + scores.B + scores.C + scores.D || 1;
+
+    const percents = {
+      A: (scores.A / total) * 100,
+      B: (scores.B / total) * 100,
+      C: (scores.C / total) * 100,
+      D: (scores.D / total) * 100
+    };
+
+    return { scores, percents };
+  }
+
+  function mapSingleTrait(trait) {
+    const map = {
+      A: "A_ONLY",
+      B: "B_ONLY",
+      C: "C_ONLY",
+      D: "D_ONLY"
+    };
+    return map[trait] || "A_ONLY";
+  }
+
+  function determinePersonaKey(scores) {
+    const threshold = 8;
+    const A_sign = scores.A >= threshold;
+    const B_sign = scores.B >= threshold;
+    const C_sign = scores.C >= threshold;
+    const D_sign = scores.D >= threshold;
+
+    const signCount = [A_sign, B_sign, C_sign, D_sign].filter(Boolean).length;
+
+    if (signCount === 1) {
+      if (A_sign) return "A_ONLY";
+      if (B_sign) return "B_ONLY";
+      if (C_sign) return "C_ONLY";
+      if (D_sign) return "D_ONLY";
+    }
+
+    if (signCount === 2) {
+      if (A_sign && C_sign) return "A_C";
+      if (B_sign && C_sign) return "B_C";
+      if (B_sign && D_sign) return "B_D";
+
+      const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const topTrait = sorted[0][0];
+      return mapSingleTrait(topTrait);
+    }
+
+    if (signCount >= 3) {
+      const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const topTrait = sorted[0][0];
+      return mapSingleTrait(topTrait);
+    }
+
+    const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+    const topTrait = sorted[0][0];
+    return mapSingleTrait(topTrait);
+  }
+
+  function showResult() {
+    const { scores, percents } = computeScores();
+    const personaKey = determinePersonaKey(scores);
+    const copy = PERSONA_COPY[personaKey];
+
+    personaKeyEl.textContent = copy.key;
+    personaTitleEl.textContent = copy.title;
+    personaReasonEl.textContent = copy.reason;
+
+    const percentLine =
+      `机会敏感度 ${percents.A.toFixed(0)}% · ` +
+      `风险控制力 ${percents.B.toFixed(0)}% · ` +
+      `人脉连接力 ${percents.C.toFixed(0)}% · ` +
+      `创新变现力 ${percents.D.toFixed(0)}%`;
+    personaSummaryEl.textContent = `你的财富体质配方大致是：${percentLine}。`;
+    personaScenarioEl.textContent = copy.scenario;
+    radarTextEl.textContent = copy.radar;
+
+    personaAvatarEl.className = "persona-avatar " + personaKey;
+    personaTaglineEl.textContent = `${copy.key} · ${copy.title}`;
+
+    renderRadarChart(scores);
+    showPage(resultPage);
+  }
+
+  function renderRadarChart(scores) {
+    const dataArr = [scores.A, scores.B, scores.C, scoresD = scores.D];
+    const ctx = document.getElementById("radar-chart").getContext("2d");
+    if (radarChart) radarChart.destroy();
+
+    radarChart = new Chart(ctx, {
+      type: "radar",
+      data: {
+        labels: ["机会敏感度", "风险控制力", "人脉连接力", "创新变现力"],
+        datasets: [
+          {
+            label: "你的财富特质",
+            data: dataArr,
+            backgroundColor: "rgba(34, 197, 94, 0.16)",
+            borderColor: "rgba(34, 197, 94, 1)",
+            pointBackgroundColor: "rgba(14, 165, 233, 1)",
+            pointBorderColor: "#fff",
+            pointHoverBackgroundColor: "#fff",
+            pointHoverBorderColor: "rgba(14, 165, 233, 1)",
+            borderWidth: 2
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          r: {
+            beginAtZero: true,
+            max: 16,
+            ticks: { stepSize: 4, display: false },
+            grid: { color: "rgba(148, 163, 184, 0.3)" },
+            angleLines: { color: "rgba(148, 163, 184, 0.5)" },
+            pointLabels: {
+              font: {
+                size: 11,
+                family: "system-ui, -apple-system, BlinkMacSystemFont"
+              },
+              color: "#0f172a"
+            }
+          }
+        },
+        plugins: { legend: { display: false } },
+        elements: { line: { tension: 0.08 } }
+      }
+    });
+  }
+
+  function initFromStorage() {
+    const data = loadState();
+    if (!data) {
+      resumeBox.classList.add("hidden");
+      return;
+    }
+    const savedAnswers = data.answers || [];
+    const hasAnyAnswer = savedAnswers.some(Boolean);
+    if (!hasAnyAnswer) {
+      resumeBox.classList.add("hidden");
+      return;
+    }
+    const allAnswered = savedAnswers.filter(Boolean).length === TOTAL_QUESTIONS;
+
+    answers = savedAnswers.slice(0, TOTAL_QUESTIONS).concat(
+      new Array(Math.max(0, TOTAL_QUESTIONS - savedAnswers.length)).fill(null)
+    );
+    currentIndex = Math.min(data.currentIndex || 0, TOTAL_QUESTIONS - 1);
+
+    if (allAnswered) {
+      showResult();
+    } else {
+      resumeBox.classList.remove("hidden");
+    }
+  }
+
+  function resetAllToQuiz() {
+    answers = new Array(TOTAL_QUESTIONS).fill(null);
+    currentIndex = 0;
+    clearQuizState();
+    renderQuestion();
+    showPage(quizPage);
+  }
+
+  function bindEvents() {
+    btnUnlock.addEventListener("click", handleUnlock);
+
+    btnStart.addEventListener("click", () => {
+      if (!resumeBox.classList.contains("hidden")) {
+        resumeBox.classList.add("hidden");
+        showPage(quizPage);
+        renderQuestion();
+      } else {
+        resetAllToQuiz();
+      }
+    });
+
+    btnResume.addEventListener("click", () => {
+      showPage(quizPage);
+      renderQuestion();
+    });
+
+    btnRestartFromStart.addEventListener("click", () => {
+      resetAllToQuiz();
+    });
+
+    btnPrev.addEventListener("click", goPrev);
+    btnNext.addEventListener("click", goNext);
+
+    // 再测一次：只清理答题进度，不清理激活 token
+    btnAgain.addEventListener("click", () => {
+      answers = new Array(TOTAL_QUESTIONS).fill(null);
+      currentIndex = 0;
+      clearQuizState();
+      resumeBox.classList.add("hidden");
+      showPage(startPage);
+    });
+
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted) {
+        initFromStorage();
+      }
+    });
+  }
+
+  async function init() {
+    bindEvents();
+    initFromStorage();
+    await ensureActivated();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+   </body>
+   </html>
